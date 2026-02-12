@@ -1,17 +1,21 @@
-// packages
-import { cli } from "cli-ux";
+import { printTable } from "@oclif/table";
 
 export const templateArgsTable = (
-  array: object[],
+  array: any[], // oclif/table works with arrays of objects
   trigger: string,
-  template: string
+  template: string,
 ) => {
   console.log(`\nboil ${trigger} ${template} ARGS\n`);
-  return cli.table(array, {
-    name: { minWidth: 15, header: "Name [--]" },
-    shorthand: { minWidth: 20, header: "Shorthand [-]" },
-    default: { minWidth: 15 },
-    options: { minWidth: 10 },
-    description: { minWidth: 30 },
+
+  // printTable is the modern replacement for cli.table
+  printTable({
+    data: array,
+    columns: [
+      { key: "name", width: 15, name: "Name [--]" },
+      { key: "shorthand", width: 20, name: "Shorthand [-]" },
+      { key: "default", width: 15 },
+      { key: "options", width: 10 },
+      { key: "description", width: 30 },
+    ],
   });
 };
